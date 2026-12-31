@@ -9,8 +9,3 @@ Upload the CVS weekly ad, ExtraBucks and a cash limit, and get three ways to sho
 
 ## Run it
 Open `index.html` in a browser. You need an internet connection for the PDF library.
-
-## Reading ads
-Inside a Claude artifact the page reads ads with Claude. Anywhere else it asks for a free
-Gemini API key, saved only in your browser. Never put a key in the code or on GitHub.
-To host it, turn on GitHub Pages in the repository settings.
