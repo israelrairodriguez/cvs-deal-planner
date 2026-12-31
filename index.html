@@ -2,270 +2,70 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>CVS Deal Planner</title>
-
     <meta
       name="claude:search"
       content="A planner that reads a CVS weekly ad from a PDF or screenshots, lets you correct the deals, and suggests three ways to shop with coupons and ExtraBucks, showing items, cost and percent saved."
     />
-
-    <style>
-      :root {
-        --bg: #f7f6f4;
-        --card: #fff;
-        --ink: #1d1d1f;
-        --mut: #66666b;
-        --line: #e2e0dc;
-        --red: #b3001b;
-        --on: #fff;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #161617;
-          --card: #222224;
-          --ink: #f1f0ee;
-          --mut: #a5a4a1;
-          --line: #38383b;
-          --red: #ff6b7c;
-          --on: #1d1d1f;
-        }
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          15px/1.45 system-ui,
-          sans-serif;
-      }
-
-      main {
-        max-width: 940px;
-        margin: auto;
-        padding: 20px 14px 60px;
-      }
-
-      h1 {
-        font-size: 24px;
-        margin: 0 0 4px;
-      }
-
-      h2 {
-        font-size: 17px;
-        margin: 28px 0 8px;
-      }
-
-      p {
-        margin: 4px 0;
-        color: var(--mut);
-      }
-
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 14px;
-      }
-
-      input,
-      select,
-      button {
-        font: inherit;
-        color: inherit;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 5px 7px;
-      }
-
-      button {
-        cursor: pointer;
-      }
-
-      button.main {
-        background: var(--red);
-        color: var(--on);
-        border-color: var(--red);
-        font-weight: 600;
-        padding: 9px 18px;
-      }
-
-      label {
-        display: inline-block;
-        margin: 6px 14px 6px 0;
-      }
-
-      .scroll {
-        overflow-x: auto;
-      }
-
-      table {
-        border-collapse: collapse;
-        width: 100%;
-      }
-
-      th,
-      td {
-        padding: 4px;
-        text-align: left;
-        border-bottom: 1px solid var(--line);
-      }
-
-      th {
-        font-size: 12px;
-        color: var(--mut);
-        font-weight: 600;
-      }
-
-      td input[type="number"] {
-        width: 62px;
-      }
-
-      td input.n {
-        width: 190px;
-      }
-
-      tr.need td {
-        background: color-mix(in srgb, var(--red) 9%, transparent);
-      }
-
-      #plans {
-        display: grid;
-        gap: 12px;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      }
-
-      #drop {
-        display: block;
-        margin: 14px 0 6px;
-        padding: 28px 14px;
-        text-align: center;
-        border: 2px dashed var(--red);
-        border-radius: 12px;
-        background: var(--card);
-        cursor: pointer;
-      }
-
-      #drop.over {
-        border-width: 4px;
-      }
-
-      summary {
-        cursor: pointer;
-        font-weight: 600;
-        margin-top: 24px;
-      }
-
-      #plans .card:first-child {
-        border: 3px solid var(--red);
-      }
-
-      a {
-        color: var(--red);
-      }
-
-      .big {
-        font-size: 30px;
-        font-weight: 700;
-        color: var(--red);
-      }
-
-      ol {
-        padding-left: 18px;
-      }
-
-      li {
-        margin-bottom: 8px;
-      }
-    </style>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-
   <body>
     <main>
-      <h1>CVS Deal Planner</h1>
-      <p>
-        Drop in this week's ad. It reads the deals and highlights the best ways
-        to shop.
-      </p>
+      <header>
+        <h1>CVS Deal Planner</h1>
+        <p>Drop in this week's ad. It reads the deals and highlights the best ways to shop.</p>
+      </header>
 
-      <label id="drop" for="files">
-        <b>Drop this week's ad here</b>
-        <br />
-        or click to choose a PDF or screenshots
-        <br />
-        <input
-          type="file"
-          id="files"
-          accept="application/pdf,image/*"
-          multiple
-        />
-      </label>
-
-      <p id="status" role="status">
-        Showing sample deals from 3 pages of the Dec 27, 2026 to Jan 2, 2027 ad.
-      </p>
-
-      <div id="keybox" class="card" hidden>
-        <label>
-          Free Gemini API key
-          <input id="key" type="password" autocomplete="off" />
-        </label>
-
-        <label>
-          Model
-          <input id="model" value="gemini-3.6-flash" />
-        </label>
-
-        <p>
-          Get a key in
-          <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. It
-          is saved only in this browser and sent only to Google. Free tier
-          content may be used to improve Google's products.
-        </p>
+      <h2>1. This week's ad</h2>
+      <p id="status" role="status">Showing sample deals. Upload this week's ad to replace them.</p>
+      <button id="new-ad" type="button" class="secondary" hidden>Upload a new ad</button>
+      <div id="upload">
+        <label id="drop" for="files"
+          ><b>Drop this week's ad here</b><br />or click to choose a PDF or screenshots<br />
+          <input type="file" id="files" accept="application/pdf,image/*" multiple
+        /></label>
+        <button id="read" type="button">Read ad</button>
       </div>
+      <details id="keybox" hidden>
+        <summary>⚙ Settings</summary>
+        <div class="card">
+          <label>Free Gemini API key <input id="key" type="password" autocomplete="off" /></label>
+          <label>Model <input id="model" value="gemini-3.6-flash" /></label>
+          <p>
+            Get a key in <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. It is
+            saved only in this browser and sent only to Google. Free tier content may be used to
+            improve Google's products.
+          </p>
+        </div>
+      </details>
 
+      <h2>2. Your info</h2>
       <p>
-        <label>
-          ExtraBucks you hold
-          <input id="bucks" placeholder="e.g. 5, 3" />
-        </label>
-
-        <label>
-          Cash limit $
-          <input
-            id="budget"
-            type="number"
-            min="0"
-            value="30"
-            style="width: 80px"
-          />
-        </label>
+        <label>ExtraBucks you hold <input id="bucks" placeholder="e.g. 5, 3" /></label>
+        <label
+          >Cash limit $ <input id="budget" type="number" min="0" value="30" style="width: 80px"
+        /></label>
+        <label
+          >Max transactions
+          <input id="trips" type="number" min="1" max="8" step="1" value="3" style="width: 60px"
+        /></label>
       </p>
+      <button id="run" type="button">Find best deals</button>
 
       <h2 id="out">Your options</h2>
-      <div id="plans">
-        <p>Press the button above.</p>
-      </div>
-
+      <div id="tip" role="status" hidden></div>
+      <div id="plans"></div>
       <p id="notes"></p>
-
       <h2>Top single deals</h2>
-      <div class="card scroll">
-        <ol id="top"></ol>
-      </div>
-
+      <div class="card scroll"><ol id="top"></ol></div>
       <details>
         <summary>Check or fix the deals</summary>
-
         <p>
-          Price is for one item. Highlighted rows have no price, so add one to
-          include them. Items sharing a spend promo name get $10 back on $30.
+          Price is for one item. Highlighted rows have no price, so add one to include them. Items
+          with the same spend promo add up together: "Name: 5 on 15" means $5 back on $15. A plain
+          name means $10 on $30.
         </p>
-
         <div class="card scroll">
           <table>
             <thead>
@@ -283,16 +83,27 @@
             </thead>
             <tbody id="rows"></tbody>
           </table>
-
-          <p>
-            <button id="add">Add a deal</button>
-          </p>
+          <p><button id="add">Add a deal</button></p>
         </div>
       </details>
     </main>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="plan.js"></script>
-    <script src="app.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/saved-deals.js"></script>
+    <script src="js/check.js"></script>
+    <script src="js/deals.js"></script>
+    <script src="js/basket.js"></script>
+    <script src="js/optimizer.js"></script>
+    <script src="js/deal-table.js"></script>
+    <script src="js/results.js"></script>
+    <script src="js/prompt.js"></script>
+    <script src="js/page-images.js"></script>
+    <script src="js/gemini.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/ad-store.js"></script>
+    <script src="js/card-shot.js"></script>
+    <script src="js/read-ad.js"></script>
+    <script src="js/review.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>
