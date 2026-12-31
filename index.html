@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>CVS Deal Planner</title>
 
     <meta
       name="claude:search"
       content="A planner that reads a CVS weekly ad from a PDF or screenshots, lets you correct the deals, and suggests three ways to shop with coupons and ExtraBucks, showing items, cost and percent saved."
-    >
+    />
 
     <style>
       :root {
@@ -38,7 +38,9 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font: 15px/1.45 system-ui, sans-serif;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
       }
 
       main {
@@ -192,15 +194,15 @@
 
       <label id="drop" for="files">
         <b>Drop this week's ad here</b>
-        <br>
+        <br />
         or click to choose a PDF or screenshots
-        <br>
+        <br />
         <input
           type="file"
           id="files"
           accept="application/pdf,image/*"
           multiple
-        >
+        />
       </label>
 
       <p id="status" role="status">
@@ -210,18 +212,18 @@
       <div id="keybox" class="card" hidden>
         <label>
           Free Gemini API key
-          <input id="key" type="password" autocomplete="off">
+          <input id="key" type="password" autocomplete="off" />
         </label>
 
         <label>
           Model
-          <input id="model" value="gemini-3.6-flash">
+          <input id="model" value="gemini-3.6-flash" />
         </label>
 
         <p>
           Get a key in
-          <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.
-          It is saved only in this browser and sent only to Google. Free tier
+          <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. It
+          is saved only in this browser and sent only to Google. Free tier
           content may be used to improve Google's products.
         </p>
       </div>
@@ -229,7 +231,7 @@
       <p>
         <label>
           ExtraBucks you hold
-          <input id="bucks" placeholder="e.g. 5, 3">
+          <input id="bucks" placeholder="e.g. 5, 3" />
         </label>
 
         <label>
@@ -240,7 +242,7 @@
             min="0"
             value="30"
             style="width: 80px"
-          >
+          />
         </label>
       </p>
 
